@@ -4076,7 +4076,8 @@ enum Club : int {
 	FoxSquad = 57,
 	DivingClub = 58,
 	Class183 = 59,
-	AssemblyOfArts = 60
+	AssemblyOfArts = 60,
+	GardeningClub = 61
 }
 
 enum School : int {
@@ -4460,7 +4461,8 @@ enum MissionCompleteConditionType : int {
 	Reset_ClearSpecificCampaignStageWithAdaptationCount = 199,
 	Reset_ClearSpecificPermanentRaidCount = 200,
 	Reset_CharacterAtSpecificSkillLevelReachCount = 201,
-	Achieve_VoiceMailListenCount = 202
+	Achieve_VoiceMailListenCount = 202,
+	Reset_KillEnemyCount = 203
 }
 
 enum ExternalBTTrigger : int {
@@ -5620,7 +5622,17 @@ enum RoadPuzzleVoiceCondition : int {
 	None = 0,
 	TrainDepart = 1,
 	RailConnectSuccess = 2,
-	SaveSuccess = 3
+	SaveSuccess = 3,
+	SkillBranchOpen = 4,
+	SkillSelect = 5,
+	SkillUse = 6,
+	SkillBranchTouch = 7
+}
+
+enum RoadPuzzleSkillType : int {
+	None = 0,
+	RailChange = 1,
+	UniversalRail = 2
 }
 
 enum Geas : int {
@@ -6745,6 +6757,9 @@ table ConstContentsExcel {
 	CharacterUsageAggregateCycleInHours: int; // index 0x9
 	VoiceMailCharacterCoolTimeDay: long; // index 0xA
 	PermanentMiniGameInitials: string; // index 0xB
+	VoiceMailBgmVolumePercent: int; // index 0xC
+	VoiceMailVoiceVolumePercent: int; // index 0xD
+	VoiceMailSFXVolumePercent: int; // index 0xE
 }
 
 table ConstEventCommonExcelTable {
@@ -7812,6 +7827,20 @@ table TacticTimeAttackSimulatorConfigExcel {
 	AttackStrikerNum: long; // index 0x3
 	AttackSpecialNum: long; // index 0x4
 	GeasId: long; // index 0x5
+}
+
+table TacticalRelayEchelonBuffExcelTable {
+	dataList: [TacticalRelayEchelonBuffExcel]; // index 0x0
+}
+
+table TacticalRelayEchelonBuffExcel {
+	CostRegenRatePerFavorRank: long; // index 0x0
+	BulletTypeSynergyRequiredCount01: int; // index 0x1
+	BulletTypeSynergyRate01: long; // index 0x2
+	BulletTypeSynergyRequiredCount02: int; // index 0x3
+	BulletTypeSynergyRate02: long; // index 0x4
+	BulletTypeSynergyRequiredCount03: int; // index 0x5
+	BulletTypeSynergyRate03: long; // index 0x6
 }
 
 table TagExcelTable {
