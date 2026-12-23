@@ -659,8 +659,9 @@ table CharacterAdaptationSeasonExcel {
 	Enabled: bool; // index 0x2
 	StartDate: string; // index 0x3
 	EndDate: string; // index 0x4
-	IconOrder: long; // index 0x5
-	LobbyBannerImage: string; // index 0x6
+	PreSeasonId: long; // index 0x5
+	IconOrder: long; // index 0x6
+	LobbyBannerImage: string; // index 0x7
 }
 
 table CharacterAdaptationStepGrowthExcel {
@@ -3896,6 +3897,23 @@ table MiniGameRoadPuzzleVoiceExcel {
 	UniqueId: long; // index 0x2
 	VoiceCondition: FlatData.RoadPuzzleVoiceCondition; // index 0x3
 	VoiceClip: uint; // index 0x4
+	SkillUniqueId: long; // index 0x5
+	AnimationName: string; // index 0x6
+	LocalizeKR: string; // index 0x7
+	LocalizeJP: string; // index 0x8
+	Duration: long; // index 0x9
+}
+
+table MiniGameRoadSkillExcel {
+	EventContentId: long; // index 0x1
+	UniqueId: long; // index 0x2
+	GroupId: long; // index 0x3
+	SkillType: FlatData.RoadPuzzleSkillType; // index 0x4
+	UseCountPerRound: int; // index 0x5
+	SpineResourceName: string; // index 0x6
+	SkillIcon: string; // index 0x7
+	SkillName: uint; // index 0x8
+	SkillDesc: uint; // index 0x9
 }
 
 table MiniGameShootingCharacterExcel {
@@ -4428,10 +4446,12 @@ table MinigameRoadPuzzleMapExcel {
 	Map: string; // index 0x4
 	MapBG: string; // index 0x5
 	BGMId: long; // index 0x6
-	AvailableRailTile: [long]; // index 0x7
-	AvailableRailTileAmount: [long]; // index 0x8
-	OriginalTileCount: [long]; // index 0x9
-	TrainSpeed: float; // index 0xA
+	SkillOpenRailCount: long; // index 0x7
+	SkillGroupId: long; // index 0x8
+	AvailableRailTile: [long]; // index 0x9
+	AvailableRailTileAmount: [long]; // index 0xA
+	OriginalTileCount: [long]; // index 0xB
+	TrainSpeed: float; // index 0xC
 }
 
 table MinigameRoadPuzzleMapTileExcel {
@@ -4448,6 +4468,7 @@ table MinigameRoadPuzzleRailTileExcel {
 	OriginalTile: bool; // index 0x4
 	PrefabName: string; // index 0x5
 	RailTileType: FlatData.RoadPuzzleRailTileType; // index 0x6
+	IsUniversal: bool; // index 0x7
 }
 
 table MinigameRoadPuzzleRoadRoundExcel {
@@ -6039,20 +6060,16 @@ table TacticalRelayStageExcel {
 	StageEnterCostId: long; // index 0x13
 	StageEnterCostAmount: int; // index 0x14
 	TacticRewardExp: long; // index 0x15
-	StageRewardIdEgo: long; // index 0x16
-	StageRewardIdConscious: long; // index 0x17
-	StageRewardIdUnconscious: long; // index 0x18
-	StageRewardLocalizePrefabId01: uint; // index 0x19
-	StageRewardLocalizePrefabId02: uint; // index 0x1A
-	StageRewardLocalizePrefabId03: uint; // index 0x1B
-	EchelonCount: int; // index 0x1C
-	ApcSlotDefineId: long; // index 0x1D
-	FavorCollectionScoreBonusId: long; // index 0x1E
-	EchelonExtensionType: FlatData.EchelonExtensionType; // index 0x1F
-	AssistSlot: int; // index 0x20
-	StageHint: uint; // index 0x21
-	WaveInfoTipIconPath: [string]; // index 0x22
-	WaveInfoTipLocalizeEtcId: [uint]; // index 0x23
+	StageRewardId: long; // index 0x16
+	EchelonCount: int; // index 0x17
+	ApcSlotDefineId: long; // index 0x18
+	FavorCollectionScoreBonusId: long; // index 0x19
+	EchelonExtensionType: FlatData.EchelonExtensionType; // index 0x1A
+	AssistSlot: int; // index 0x1B
+	DungeonBgImagePath: string; // index 0x1C
+	StageHint: uint; // index 0x1D
+	WaveInfoTipIconPath: [string]; // index 0x1E
+	WaveInfoTipLocalizeEtcId: [uint]; // index 0x1F
 }
 
 table TacticalRelayStageRewardExcel {
